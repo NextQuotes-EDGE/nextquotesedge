@@ -4,7 +4,7 @@
 // does (src/lib/projects.ts and src/lib/config.ts), so the live API responses
 // match the static fallback shapes exactly.
 
-import matter from 'gray-matter';
+import { parseFrontmatter } from './frontmatter.js';
 
 const REPO = 'NextQuotes-EDGE/nextquotesedge';
 const BRANCH = 'master';
@@ -50,7 +50,7 @@ export async function getProjects() {
         try {
           const raw = await fetchFile(`src/content/projects/${item.name}`);
           if (!raw) return null;
-          const { data, content } = matter(raw);
+          const { data, content } = parseFrontmatter(raw);
           const slug = item.name.replace(/\.mdx$/, '');
           return {
             ...data,

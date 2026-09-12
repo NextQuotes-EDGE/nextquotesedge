@@ -1,4 +1,4 @@
-import matter from 'gray-matter';
+import { parseFrontmatter } from '../../shared/frontmatter.js';
 import React from 'react';
 
 // Use import.meta.glob to load MDX files at build time (fallback)
@@ -23,7 +23,7 @@ export type Project = {
 
 export function getStaticProjects(): Project[] {
   const projects = Object.entries(mdxFiles).map(([_path, rawContent]) => {
-    const { data, content } = matter(rawContent as string);
+    const { data, content } = parseFrontmatter(rawContent as string);
     const slug = _path.split('/').pop()?.replace('.mdx', '') || '';
     return {
       ...(data as any),
