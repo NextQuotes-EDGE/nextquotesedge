@@ -3,7 +3,64 @@
 
 import { Resend } from 'resend';
 
+// Honeypot field name. Real users never see or fill this; automated bots do.
+const HONEYPOT_FIELD = 'company';
+const MAX_NAME = 120;
+const MAX_EMAIL = 320;
+const MAX_SUBJECT = 160;
+const MAX_MESSAGE = 5000;
+
+const MAX_ATTEMPTS = 5; // per window, per IP
+const WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const STORE_LIMIT = 1000; // sweep expired entries when the store grows past this
+
+// Best-effort in-memory rate limiter, keyed by client IP. A Vercel serverless
+// instance may be recycled or shared among requests, so this throttles each
+// running instance rather than guaranteeing a global cap — it still stops the
+// obvious abuse (unbounded spam loops) without adding an external data store.
+const attemptStore = new Map(); // key -> { count, resetAt }
+
+export function checkContactRateLimit(ip) {
+  const now = Date.now();
+  const key = ip || 'unknown';
+
+  const entry = attemptStore.get(key);
+  if (!entry || entry.resetAt <= now) {
+    attemptStore.set(key, { count: 1, resetAt: now + WINDOW_MS });
+    return { ok: true, retryAfter: 0 };
+  }
+
+  if (attemptStore.size >= STORE_LIMIT) {
+    for (const [k, v] of attemptStore) {
+      if (v.resetAt <= now) attemptStore.delete(k);
+    }
+  }
+
+  if (entry.count >= MAX_ATTEMPTS) {
+    return { ok: false, retryAfter: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) };
+  }
+
+  entry.count += 1;
+  return { ok: true, retryAfter: 0 };
+}
+
+export function getClientIp(headers, socket = {}) {
+  const forwarded = headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
+  return socket.remoteAddress || '';
+}
+
+export function isHoneypotTriggered(body = {}) {
+  const value = typeof body[HONEYPOT_FIELD] === 'string' ? body[HONEYPOT_FIELD].trim() : '';
+  return value.length > 0;
+}
+
 export function validateContactPayload(body = {}) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    body = {};
+  }
   const trim = (value) => (typeof value === 'string' ? value.trim() : '');
 
   const data = {
@@ -15,12 +72,24 @@ export function validateContactPayload(body = {}) {
 
   const errors = [];
   if (!data.name) errors.push('Name is required.');
+  else if (data.name.length > MAX_NAME) errors.push(`Name must be at most ${MAX_NAME} characters.`);
+
   if (!data.email) errors.push('Email is required.');
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     errors.push('Please provide a valid email address.');
+  } else if (data.email.length > MAX_EMAIL) {
+    errors.push(`Email must be at most ${MAX_EMAIL} characters.`);
   }
+
+  if (data.subject && data.subject.length > MAX_SUBJECT) {
+    errors.push(`Subject must be at most ${MAX_SUBJECT} characters.`);
+  }
+
   if (!data.message) errors.push('Message is required.');
   else if (data.message.length < 10) errors.push('Message must be at least 10 characters.');
+  else if (data.message.length > MAX_MESSAGE) {
+    errors.push(`Message must be at most ${MAX_MESSAGE} characters.`);
+  }
 
   return { data, errors };
 }

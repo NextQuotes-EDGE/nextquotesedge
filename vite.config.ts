@@ -3,7 +3,13 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig, loadEnv} from 'vite';
-import {validateContactPayload, sendContactEmail} from './shared/contact.js';
+import {
+  validateContactPayload,
+  sendContactEmail,
+  checkContactRateLimit,
+  getClientIp,
+  isHoneypotTriggered,
+} from './shared/contact.js';
 import {
   buildAuthorizeUrl,
   exchangeCodeForToken,
@@ -36,6 +42,25 @@ export default defineConfig(({mode}) => {
                 if (raw) {
                   body = JSON.parse(raw);
                 }
+
+                const ip = getClientIp(req.headers, req.socket);
+                const rate = checkContactRateLimit(ip);
+                if (!rate.ok) {
+                  res.statusCode = 429;
+                  res.setHeader('Content-Type', 'application/json');
+                  res.setHeader('Retry-After', String(rate.retryAfter));
+                  return res.end(
+                    JSON.stringify({error: 'Too many messages. Please try again later.'}),
+                  );
+                }
+
+                // Respond as if the submission succeeded so bots can't learn the trap.
+                if (isHoneypotTriggered(body)) {
+                  res.statusCode = 200;
+                  res.setHeader('Content-Type', 'application/json');
+                  return res.end(JSON.stringify({ok: true}));
+                }
+
                 const {data, errors} = validateContactPayload(body);
                 if (errors.length > 0) {
                   res.statusCode = 400;
