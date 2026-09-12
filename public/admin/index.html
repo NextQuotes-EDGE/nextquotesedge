@@ -6,8 +6,20 @@
   <title>Content Manager</title>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3/dist/decap-cms.js"></script>
-  <script src="https://unpkg.com/marked@^12/marked.min.js"></script>
+  <!-- Pinned versions with Subresource Integrity: the browser refuses to run
+       these scripts unless the served bytes match exactly, so a compromised
+       CDN cannot inject code into the admin (which holds repo-write access).
+       If upgrading, regenerate the hashes (sha384 of the file). -->
+  <script
+    src="https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js"
+    integrity="sha384-Vwwn7nyPZTJRhuncX5Dci57xwjBjzTzQLSJefKuvOaT3x952fh4vT96UuHDi34zb"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    src="https://unpkg.com/marked@12.0.2/marked.min.js"
+    integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"
+    crossorigin="anonymous"
+  ></script>
   <script src="/admin/preview.js"></script>
 </body>
 </html>
