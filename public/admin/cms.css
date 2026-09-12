@@ -134,6 +134,12 @@ body,
   color: var(--nqe-brand) !important;
   background-color: rgba(108, 92, 231, 0.1) !important;
 }
+.sidebar-active,
+[class*="SidebarNavLinkActive"] {
+  color: var(--nqe-brand) !important;
+  background-color: rgba(108, 92, 231, 0.18) !important;
+  box-shadow: inset 2px 0 0 var(--nqe-brand) !important;
+}
 
 /* ===== Collection / entry list ===== */
 [class*="CollectionContainer"],
