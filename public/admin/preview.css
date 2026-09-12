@@ -15,7 +15,7 @@
 .preview-body h2,
 .preview-body h3,
 .preview-body h4 {
-  color: #ffffff;
+  color: #e5e7eb;
   line-height: 1.25;
   margin: 1.5em 0 0.5em;
 }
@@ -102,7 +102,7 @@
 }
 
 .preview-body th {
-  color: #ffffff;
+  color: #e5e7eb;
 }
 
 .preview-meta {
@@ -135,7 +135,7 @@
 }
 
 .preview-badge.category {
-  color: #fff;
+  color: #f5f3ff;
   background: rgba(108, 92, 231, 0.3);
   border-color: rgba(108, 92, 231, 0.5);
 }
@@ -157,7 +157,7 @@
 }
 
 .preview-highlight {
-  color: #fff;
+  color: #e5e7eb;
   font-weight: 700;
   padding: 0 0 0 8px;
   border-left: 2px solid #6C5CE7;

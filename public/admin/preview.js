@@ -7,6 +7,8 @@
    The markdown body is converted with `marked`, loaded in index.html.
 */
 
+window.CMS.registerPreviewStyle('/admin/preview.css');
+
 window.CMS.registerPreviewTemplate('projects', ({ entry }) => {
   const data = entry.get('data').toJS();
   const status = data.status;

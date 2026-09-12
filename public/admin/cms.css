@@ -1,17 +1,69 @@
-/* NextQuotesEdge — Decap CMS brand theme */
+/* NextQuotesEdge — Decap CMS brand theme.
+   Matches the site palette (src/index.css): dark #0B0F19 background,
+   #6C5CE7 brand accent, glassy white/5 surfaces, gray-200 text.
+   Selectors target Decap's stable component "labels", which are embedded
+   in its Emotion-generated class names:  css-<hash>-<ComponentLabel>.
+   Loaded via a static <link> in admin/index.html (the old `admin_css`
+   config option was removed in Decap 3.4+). */
 
-/* Full-screen login page: dark brand background with subtle glow */
+:root {
+  color-scheme: dark;
+  --nqe-brand: #6c5ce7;
+  --nqe-brand-hover: #5a4bd4;
+  --nqe-bg: #0b0f19;
+  --nqe-surface: rgba(255, 255, 255, 0.05);
+  --nqe-surface-solid: #12172a;
+  --nqe-border: rgba(255, 255, 255, 0.1);
+  --nqe-border-strong: rgba(255, 255, 255, 0.18);
+  --nqe-text: #e5e7eb;
+  --nqe-text-muted: #9ca3af;
+  --nqe-text-faint: #6b7280;
+  --nqe-on-brand: #f5f3ff;
+  --nqe-glow: 0 0 20px rgba(108, 92, 231, 0.25);
+}
+
+html,
+body,
+#nc-root {
+  background-color: var(--nqe-bg) !important;
+  color: var(--nqe-text) !important;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--nqe-brand) !important;
+  color: var(--nqe-on-brand) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 92, 231, 0.4);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== Login page ===== */
 [class*="StyledAuthenticationPage"] {
-  background-color: #0B0F19 !important;
+  background-color: var(--nqe-bg) !important;
   background-image:
     radial-gradient(circle at 20% 25%, rgba(108, 92, 231, 0.18), transparent 55%),
     radial-gradient(circle at 80% 80%, rgba(108, 92, 231, 0.12), transparent 55%) !important;
 }
 
-/* Branded logo block */
-[class*="CustomIconWrapper"] {
-  display: flex !important;
-  justify-content: center !important;
+[class*="StyledAuthenticationPage"] a,
+[class*="TextButton"] {
+  color: var(--nqe-text-muted) !important;
+}
+[class*="TextButton"]:hover {
+  color: var(--nqe-brand) !important;
 }
 
 [class*="CustomIconWrapper"] img {
@@ -19,98 +71,315 @@
   box-shadow: 0 20px 60px rgba(108, 92, 231, 0.35) !important;
 }
 
-/* Primary login button */
 [class*="LoginButton"] {
-  background-color: #6C5CE7 !important;
-  color: #ffffff !important;
-  border: none !important;
+  background-color: var(--nqe-brand) !important;
+  color: var(--nqe-on-brand) !important;
+  border: 1px solid rgba(108, 92, 231, 0.5) !important;
   border-radius: 10px !important;
-  box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4) !important;
   font-weight: 600 !important;
+  box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4) !important;
 }
-
-[class*="LoginButton"]:hover {
-  background-color: #5a4bd4 !important;
+[class*="LoginButton"]:hover:not(:disabled) {
+  background-color: var(--nqe-brand-hover) !important;
 }
-
 [class*="LoginButton"]:disabled {
-  background-color: #6C5CE7 !important;
   opacity: 0.6 !important;
 }
 
-/* In-page (non-login) links use brand-adjacent gray */
-[class*="StyledAuthenticationPage"] a {
-  color: #a1a1aa !important;
+[class*="GoBackButtonStyle"],
+[class*="GoBackButton"] {
+  color: var(--nqe-text-muted) !important;
 }
 
-/* ==== Editor chrome: dark brand theme ==== */
-html,
-body {
-  background-color: #0B0F19 !important;
-  color: #e4e4e7 !important;
-}
-
-/* Sidebar / navigation */
+/* ===== App shell: header + sidebar ===== */
 [class*="AppMainContainer"],
 [class*="AppHeader"],
-[class*="CollectionCard"],
-[class*="GraphQLSidebar"] {
-  background-color: #0B0F19 !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+[class*="AppHeaderContent"],
+[class*="SidebarContainer"] {
+  background-color: var(--nqe-bg) !important;
+  border-color: var(--nqe-border) !important;
 }
 
 [class*="AppHeader"] {
   border-bottom: 1px solid rgba(108, 92, 231, 0.3) !important;
 }
 
-[class*="AppHeader"] a,
-[class*="AppHeader"] button,
-[class*="AppHeader"] span {
-  color: #e4e4e7 !important;
+[class*="AppHeaderButton"],
+[class*="AppHeaderNavLink"],
+[class*="AppHeaderSiteLink"] {
+  color: var(--nqe-text-muted) !important;
+}
+[class*="AppHeaderButton"]:hover,
+[class*="AppHeaderNavLink"]:hover,
+[class*="AppHeaderSiteLink"]:hover {
+  color: var(--nqe-brand) !important;
 }
 
-/* Primary action buttons */
-[class*="styledButtonPrimary"],
-[class*="EditorToolbar"] button,
-button[type="submit"] {
-  background-color: #6C5CE7 !important;
-  border-color: #6C5CE7 !important;
-  color: #ffffff !important;
+[class*="AppHeaderLogo"] img {
+  border-radius: 8px !important;
 }
 
-button[type="submit"]:hover,
-[class*="styledButtonPrimary"]:hover {
-  background-color: #5a4bd4 !important;
+[class*="SidebarHeading"] {
+  color: var(--nqe-text-faint) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px !important;
 }
 
-/* Inputs & text areas */
-[class*="TextInput"],
-[class*="SelectContainer"],
-[class*="EditorControlBar"] {
-  background-color: #12172a !important;
-  color: #e4e4e7 !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
+[class*="SidebarNavLink"] {
+  color: var(--nqe-text-muted) !important;
+  border-radius: 8px !important;
+}
+[class*="SidebarNavLink"]:hover {
+  color: var(--nqe-brand) !important;
+  background-color: rgba(108, 92, 231, 0.1) !important;
 }
 
-[class*="TextInput"]::placeholder {
-  color: #6b7280 !important;
+/* ===== Collection / entry list ===== */
+[class*="CollectionContainer"],
+[class*="CollectionMain"] {
+  background-color: var(--nqe-bg) !important;
 }
 
-/* Editor top bar */
-[class*="EditorTopBar"] {
-  background-color: #0B0F19 !important;
+[class*="CollectionTopHeading"] {
+  color: var(--nqe-text) !important;
+}
+[class*="CollectionTopDescription"] {
+  color: var(--nqe-text-muted) !important;
+}
+[class*="CollectionLabel"] {
+  color: var(--nqe-brand) !important;
 }
 
-/* Entry list rows */
-[class*="Card"],
-[class*="EntryCard"] {
-  background-color: #12172a !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  color: #e4e4e7 !important;
-}
-
-/* Presentational text */
-[class*="resultText"],
+[class*="CollectionControlsContainer"],
 [class*="CollectionSearch"] input {
-  color: #e4e4e7 !important;
+  background-color: var(--nqe-surface-solid) !important;
+  border-color: var(--nqe-border) !important;
+  color: var(--nqe-text) !important;
+}
+
+[class*="CollectionTopNewButton"],
+[class*="AppHeaderQuickNewButton"] {
+  background-color: var(--nqe-brand) !important;
+  color: var(--nqe-on-brand) !important;
+  border-color: var(--nqe-brand) !important;
+  box-shadow: var(--nqe-glow) !important;
+}
+[class*="CollectionTopNewButton"]:hover,
+[class*="AppHeaderQuickNewButton"]:hover {
+  background-color: var(--nqe-brand-hover) !important;
+}
+
+/* Cards */
+[class*="GridCard"],
+[class*="ListCard"],
+[class*="Card"] {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: var(--nqe-border) !important;
+  color: var(--nqe-text) !important;
+  border-radius: 12px !important;
+}
+[class*="GridCard"]:hover,
+[class*="ListCard"]:hover,
+[class*="Card"]:hover {
+  border-color: rgba(108, 92, 231, 0.5) !important;
+}
+
+[class*="CardTitle"],
+[class*="ListCardTitle"],
+[class*="CardHeading"] {
+  color: var(--nqe-text) !important;
+}
+[class*="CardText"] {
+  color: var(--nqe-text-muted) !important;
+}
+[class*="CardCollection"],
+[class*="CardDateContainer"],
+[class*="DraftText"] {
+  color: var(--nqe-text-faint) !important;
+}
+[class*="GridCardLink"],
+[class*="ListCardLink"] {
+  color: var(--nqe-brand) !important;
+}
+
+/* ===== Editor pane ===== */
+[class*="EditorContainer"],
+[class*="Editor"],
+[class*="ControlPaneContainer"],
+[class*="RawEditorContainer"] {
+  background-color: var(--nqe-bg) !important;
+  color: var(--nqe-text) !important;
+}
+
+[class*="ControlTopbar"],
+[class*="EditorControlBar"],
+[class*="ToolbarContainer"] {
+  background-color: var(--nqe-surface-solid) !important;
+  border-color: var(--nqe-border) !important;
+}
+
+[class*="FieldLabel"],
+[class*="SettingsFieldLabel"],
+[class*="NestedObjectLabel"] {
+  color: var(--nqe-text) !important;
+  font-weight: 600 !important;
+}
+[class*="ControlHint"] {
+  color: var(--nqe-text-faint) !important;
+}
+[class*="ControlErrorsList"] {
+  color: #f87171 !important;
+}
+
+/* Text & markdown body */
+[class*="Markdown"] [class*="Editor"] {
+  background-color: var(--nqe-surface-solid) !important;
+}
+
+[class*="EditorTopBar"] {
+  background-color: var(--nqe-bg) !important;
+  border-bottom: 1px solid var(--nqe-border) !important;
+}
+
+/* ===== Inputs, selects, toggles ===== */
+[class*="TextInput"],
+[class*="TextArea"],
+[class*="Select"],
+[class*="DatePicker"],
+[class*="SearchInput"] {
+  background-color: var(--nqe-surface-solid) !important;
+  color: var(--nqe-text) !important;
+  border-color: var(--nqe-border-strong) !important;
+}
+[class*="TextInput"]:focus,
+[class*="TextArea"]:focus,
+[class*="SearchInput"]:focus {
+  border-color: var(--nqe-brand) !important;
+}
+
+[class*="TextInput"]::placeholder,
+[class*="TextArea"]::placeholder,
+[class*="SearchInput"]::placeholder,
+input[class*="css-"]::placeholder,
+textarea[class*="css-"]::placeholder {
+  color: var(--nqe-text-faint) !important;
+  opacity: 1 !important;
+}
+
+input[class*="css-"],
+textarea[class*="css-"] {
+  background-color: var(--nqe-surface-solid) !important;
+  color: var(--nqe-text) !important;
+  border-color: var(--nqe-border-strong) !important;
+}
+input[class*="css-"]:focus,
+textarea[class*="css-"]:focus {
+  border-color: var(--nqe-brand) !important;
+  outline: none !important;
+}
+
+[class*="ToggleBackground"] {
+  background-color: var(--nqe-border-strong) !important;
+}
+[class*="ToggleBackground"][aria-checked="true"],
+[class*="ToggleBackground"]:has([aria-checked="true"]),
+[class*="ToggleContainer"][aria-checked="true"] [class*="ToggleBackground"] {
+  background-color: var(--nqe-brand) !important;
+}
+[class*="ToggleHandle"] {
+  background-color: #f3f4f6 !important;
+}
+
+[class*="ImageWrapper"],
+[class*="FileWidgetButton"],
+[class*="SortableImageButtonsWrapper"] {
+  background-color: var(--nqe-surface-solid) !important;
+  border-color: var(--nqe-border) !important;
+}
+
+/* ===== Publish / editor actions ===== */
+[class*="PublishButton"],
+[class*="PublishedButton"] {
+  background-color: var(--nqe-brand) !important;
+  color: var(--nqe-on-brand) !important;
+  border-color: var(--nqe-brand) !important;
+  box-shadow: var(--nqe-glow) !important;
+}
+[class*="PublishButton"]:hover,
+[class*="PublishedButton"]:hover {
+  background-color: var(--nqe-brand-hover) !important;
+}
+[class*="PublishButton"]:disabled,
+[class*="PublishedButton"]:disabled {
+  opacity: 0.5 !important;
+}
+
+[class*="SaveButton"],
+[class*="DeleteButton"],
+[class*="PreviewButtonContainer"],
+[class*="RefreshPreviewButton"],
+[class*="BackStatus"],
+[class*="StatusButton"],
+[class*="BackCollection"],
+[class*="BackArrow"],
+[class*="AddButton"],
+[class*="ActionButton"],
+[class*="ToolbarButton"],
+[class*="StyledToolbarButton"] {
+  background-color: var(--nqe-surface) !important;
+  color: var(--nqe-text) !important;
+  border-color: var(--nqe-border) !important;
+}
+[class*="SaveButton"]:hover,
+[class*="DeleteButton"]:hover,
+[class*="ActionButton"]:hover,
+[class*="StyledToolbarButton"]:hover {
+  border-color: rgba(108, 92, 231, 0.5) !important;
+  color: var(--nqe-brand) !important;
+}
+
+/* ===== Modals, dropdowns, menus ===== */
+[class*="StyledModal"] {
+  background-color: var(--nqe-surface-solid) !important;
+  border: 1px solid var(--nqe-border) !important;
+  border-radius: 12px !important;
+  color: var(--nqe-text) !important;
+}
+
+[class*="DropdownList"],
+[class*="StyledDropdown"],
+[class*="StyledDropdownButton"],
+[class*="StatusDropdownItem"],
+[class*="PublishDropDownItem"] {
+  background-color: var(--nqe-surface-solid) !important;
+  color: var(--nqe-text) !important;
+  border-color: var(--nqe-border) !important;
+}
+[class*="StatusDropdownItem"]:hover,
+[class*="PublishDropDownItem"]:hover,
+[class*="StyledDropdownButton"]:hover {
+  background-color: rgba(108, 92, 231, 0.15) !important;
+}
+
+[class*="SearchResultContainer"],
+[class*="SearchResultHeading"] {
+  background-color: var(--nqe-surface-solid) !important;
+  color: var(--nqe-text) !important;
+}
+
+/* ===== Buttons (generic catch-alls must come last) ===== */
+button[class*="css-"]:not(:disabled) {
+  border-color: var(--nqe-border) !important;
+}
+button[class*="css-"]:hover:not(:disabled) {
+  color: var(--nqe-brand) !important;
+}
+
+/* Result / meta text */
+[class*="resultText"],
+[class*="ColumnHeader"],
+[class*="ListCardTitle"],
+[class*="ListItem"] {
+  color: var(--nqe-text) !important;
 }

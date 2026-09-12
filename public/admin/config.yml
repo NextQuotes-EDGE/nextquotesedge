@@ -8,10 +8,6 @@ backend:
 site_url: https://nextquotesedge.vercel.app
 display_url: https://nextquotesedge.vercel.app
 logo_url: /admin/logo.svg
-admin_css:
-  - /admin/cms.css
-preview_styles:
-  - /admin/preview.css
 media_folder: public/images
 public_folder: /images
 
