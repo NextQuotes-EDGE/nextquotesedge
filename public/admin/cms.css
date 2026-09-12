@@ -374,12 +374,27 @@ textarea[class*="css-"]:focus {
   color: var(--nqe-text) !important;
 }
 
-/* ===== Buttons (generic catch-alls must come last) ===== */
-button[class*="css-"]:not(:disabled) {
+/* ===== Buttons (generic catch-alls must come last) =====
+   Darken every remaining Decap button; brand primaries (login/new/
+   publish) are excluded so their own rules keep them purple. */
+button[class*="css-"]:not([class*="LoginButton"]):not([class*="CollectionTopNewButton"]):not([class*="AppHeaderQuickNewButton"]):not([class*="PublishButton"]):not([class*="PublishedButton"]) {
   border-color: var(--nqe-border) !important;
+  background-color: var(--nqe-surface) !important;
+  color: var(--nqe-text) !important;
 }
-button[class*="css-"]:hover:not(:disabled) {
+button[class*="css-"]:not([class*="LoginButton"]):not([class*="CollectionTopNewButton"]):not([class*="AppHeaderQuickNewButton"]):not([class*="PublishButton"]):not([class*="PublishedButton"]):hover:not(:disabled) {
   color: var(--nqe-brand) !important;
+}
+
+/* Preview / misc surfaces */
+[class*="PreviewPane"],
+[class*="EditorPreviewPane"] {
+  background-color: var(--nqe-bg) !important;
+}
+[class*="rdp"] {
+  background-color: var(--nqe-surface-solid) !important;
+  color: var(--nqe-text) !important;
+  border-color: var(--nqe-border) !important;
 }
 
 /* Result / meta text */
