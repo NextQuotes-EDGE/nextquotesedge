@@ -1,8 +1,9 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import Navbar from '../components/Navbar.tsx';
 import CTA from '../components/CTA.tsx';
+import NotFoundPage from './NotFoundPage.tsx';
 import { useProjects } from '../lib/projects.ts';
 import { ChevronLeft, Calendar, Tag, ExternalLink, Github } from 'lucide-react';
 
@@ -20,7 +21,7 @@ export default function ProjectDetailPage() {
   }
 
   if (!project) {
-    return <Navigate to="/404" />;
+    return <NotFoundPage />;
   }
 
   return (
