@@ -15,11 +15,13 @@ export default function CTA() {
           {config.hero.subtext}
         </p>
         <button
+          type="button"
           onClick={open}
           className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-12 py-4 text-lg bg-brand text-white rounded-md font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_20px_rgba(108,92,231,0.2)]"
           id="cta-contact-button"
+          aria-haspopup="dialog"
         >
-          <MessageSquare className="w-5 h-5" />
+          <MessageSquare className="w-5 h-5" aria-hidden="true" />
           Tell Us About Your Project
         </button>
       </div>

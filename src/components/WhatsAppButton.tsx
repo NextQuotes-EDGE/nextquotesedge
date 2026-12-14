@@ -30,6 +30,7 @@ export default function WhatsAppButton({ message, className, variant = 'primary'
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label="Contact via WhatsApp (opens in a new tab)"
       className={cn(
         "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-medium transition-all",
         variants[variant],
@@ -37,7 +38,7 @@ export default function WhatsAppButton({ message, className, variant = 'primary'
       )}
       id="whatsapp-button"
     >
-      <MessageSquare className="w-5 h-5" />
+      <MessageSquare className="w-5 h-5" aria-hidden="true" />
       Contact via WhatsApp
     </a>
   );

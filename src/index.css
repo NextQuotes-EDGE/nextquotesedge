@@ -3,7 +3,9 @@
 
 @theme {
   --color-brand: #6C5CE7;
+  --color-brand-light: #8F82F5;
   --color-bg-dark: #0B0F19;
+  --color-surface: #111726;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -12,6 +14,13 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -20,16 +29,35 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply text-white font-medium tracking-tight;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-white font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  :where(a, button, input, textarea, select, [role="button"]):focus-visible {
+    outline: 2px solid var(--color-brand-light);
+    outline-offset: 2px;
+  }
+
+  :where(button, [role="button"]) {
+    touch-action: manipulation;
   }
 
   .markdown-body {
-    @apply prose prose-invert max-w-none prose-indigo;
+    @apply prose prose-invert max-w-none prose-indigo prose-headings:scroll-mt-24 prose-headings:font-semibold prose-a:text-brand-light prose-a:no-underline hover:prose-a:underline prose-code:text-brand-light prose-code:bg-white/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none prose-pre:bg-surface prose-pre:border prose-pre:border-white/10 prose-pre:rounded-xl prose-blockquote:border-brand prose-blockquote:bg-white/[0.02] prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg;
   }
 
   .markdown-body pre,
@@ -45,8 +73,19 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='noiseFilter'%3e%3cturbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3e%3c/filter%3e%3crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3e%3c/svg%3e");
     filter: contrast(170%) brightness(1000%);
   }
-  
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
   .glass {
-    @apply bg-white/[0.03] backdrop-blur-md border border-white/10;
+    @apply bg-[#0F1422]/80 backdrop-blur-xl border border-white/10;
+  }
+
+  .card-surface {
+    @apply bg-white/[0.03] border border-white/10 hover:border-brand/40 transition-colors;
   }
 }
