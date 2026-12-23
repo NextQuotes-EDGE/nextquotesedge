@@ -8,6 +8,9 @@
   <!-- Brand theme. Loaded statically because the `admin_css` config option
        was removed in Decap 3.4+ and is silently ignored. -->
   <link rel="stylesheet" href="/admin/cms.css" />
+  <!-- Pin the config URL so /admin and /admin/ both load /admin/config.yml
+       instead of resolving relative "config.yml" to /config.yml (SPA HTML). -->
+  <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml" />
 </head>
 <body>
   <!-- Pinned versions with Subresource Integrity: the browser refuses to run

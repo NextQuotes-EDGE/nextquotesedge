@@ -22,6 +22,18 @@ export interface SiteConfig {
     iconType: string;
   }>;
   whatsappNumber: string;
+  footer?: {
+    tagline?: string;
+  };
+  availability?: {
+    enabled?: boolean;
+    label?: string;
+  };
+  socialLinks?: {
+    linkedin?: string;
+    github?: string;
+    email?: string;
+  };
 }
 
 // Full-stack: Fetch from API, fallback to static JSON if needed

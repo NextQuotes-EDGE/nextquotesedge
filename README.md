@@ -2,7 +2,7 @@
 
 Engineering portfolio and case-study site for NextQuotes Edge.
 
-Built with React 19, Vite 6, Tailwind CSS 4, and a GitHub-backed CMS flow.
+Built with React 19, Vite 6, and Tailwind CSS 4.
 
 ## What''s in this project
 
@@ -49,7 +49,7 @@ Open `http://localhost:5173`.
 ## Project Structure
 
 ```text
-api/                  Serverless endpoints (auth/contact/config/projects)
+api/                  Serverless endpoints (contact/config/projects)
 public/
   admin/              Decap/Netlify CMS admin assets (config + preview)
 src/
@@ -67,7 +67,7 @@ tests/                Vitest tests
 - Project case studies live in `src/content/projects/` (`.mdx` files).
 - Global site content/settings live in `src/content/site-config.json`.
 - The app includes an in-app admin route at `/admin` and static CMS assets in `public/admin/`.
-- GitHub OAuth/serverless configuration is required for production CMS/auth flows (see `api/` and `public/admin/config.yml`).
+- GitHub OAuth login has been removed from the project; `public/admin/config.yml` has no configured backend.
 
 ## Deployment
 
@@ -77,7 +77,7 @@ Typical setup:
 1. Push the repository to GitHub
 2. Import into Vercel
 3. Set build command to `npm run build` and output directory to `dist`
-4. Configure required environment variables (for example GitHub OAuth and contact email settings used by `api/`)
+4. Configure required environment variables (contact email settings used by `api/`, see `.env.example`)
 
 ## Troubleshooting
 

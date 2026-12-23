@@ -1,9 +1,9 @@
+# GitHub OAuth login/backend removed from this project.
+# The built-in `test-repo` backend satisfies Decap CMS's required `backend`
+# schema without any external login. It stores edits in browser memory only
+# (not in this repository). Configure a real backend here to enable persistence.
 backend:
-  name: github
-  repo: NextQuotes-EDGE/nextquotesedge
-  branch: master
-  base_url: https://nextquotesedge.vercel.app
-  auth_endpoint: api/auth
+  name: test-repo
 
 site_url: https://nextquotesedge.vercel.app
 display_url: https://nextquotesedge.vercel.app
