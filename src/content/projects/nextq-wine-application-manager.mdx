@@ -2,13 +2,14 @@
 title: "NextQ Wine Application Manager"
 slug: "nextq-wine-application-manager"
 date: "2026-12-24"
-summary: "A rootless Podman + Wine runtime foundation for running 32-bit and 64-bit Windows applications on Parrot OS and Debian, built as the base for a planned Linux desktop manager."
+summary: "A rootless Podman + Wine runtime foundation for running 32-bit and 64-bit Windows applications on Parrot OS and Debian. Ongoing project — currently working on my PC."
 featured: false
 status: "Ongoing"
 categories: ["Systems"]
 techStack: ["Shell", "Podman", "Wine", "Debian", "Linux"]
 githubUrl: "https://github.com/NextQuotes-EDGE/NextQ-Wine-Application-Manager"
 highlights:
+  - "Currently working on my PC (ongoing development)"
   - "Runs 32-bit and 64-bit Windows apps in a rootless Podman container"
   - "Pinned Debian base digest, signed package snapshot, and Wine 10.0 for reproducible builds"
   - "Transient, network-disabled containers with no-new-privileges and dropped capabilities"
@@ -18,6 +19,8 @@ highlights:
 ## Introduction
 
 Running Windows applications on Linux is often a trade-off: install Wine on the host and accept system-wide changes, or wrestle with fragile setups that drift over time. NextQ Wine Application Manager takes a different path — a controlled, rootless runtime that keeps Wine inside a container and off the host, built as the foundation for a planned desktop manager for Windows apps on Parrot OS and Debian.
+
+> **Status:** Ongoing — this is actively being built and is currently working on my PC.
 
 ## The Problem
 
