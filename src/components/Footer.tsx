@@ -118,10 +118,6 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <span>{config.about.presence}</span>
-            <span className="text-white/20" aria-hidden="true">•</span>
-            <Link to="/admin" className="hover:text-brand transition-colors">
-              CMS Studio
-            </Link>
           </div>
         </div>
       </div>

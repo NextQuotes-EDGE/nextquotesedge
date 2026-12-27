@@ -1,32 +1,52 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0B0F19" />
-  <title>NextQuotesEdge — Content Manager</title>
-  <!-- Brand theme. Loaded statically because the `admin_css` config option
-       was removed in Decap 3.4+ and is silently ignored. -->
-  <link rel="stylesheet" href="/admin/cms.css" />
-  <!-- Pin the config URL so /admin and /admin/ both load /admin/config.yml
-       instead of resolving relative "config.yml" to /config.yml (SPA HTML). -->
-  <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml" />
+  <title>Admin Locked — NextQuotesEdge</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0B0F19;
+      color: #E5E7EB;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    .card {
+      max-width: 520px;
+      margin: 24px;
+      padding: 32px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6C5CE7;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.2; }
+    p { margin: 0; color: #9CA3AF; line-height: 1.7; }
+    a { color: #6C5CE7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-top: 20px; font-size: 14px; }
+  </style>
 </head>
 <body>
-  <!-- Pinned versions with Subresource Integrity: the browser refuses to run
-       these scripts unless the served bytes match exactly, so a compromised
-       CDN cannot inject code into the admin (which holds repo-write access).
-       If upgrading, regenerate the hashes (sha384 of the file). -->
-  <script
-    src="https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js"
-    integrity="sha384-Vwwn7nyPZTJRhuncX5Dci57xwjBjzTzQLSJefKuvOaT3x952fh4vT96UuHDi34zb"
-    crossorigin="anonymous"
-  ></script>
-  <script
-    src="https://unpkg.com/marked@12.0.2/marked.min.js"
-    integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"
-    crossorigin="anonymous"
-  ></script>
-  <script src="/admin/preview.js"></script>
+  <main class="card" aria-labelledby="locked-title">
+    <span class="eyebrow">NextQuotesEdge</span>
+    <h1 id="locked-title">Admin is locked</h1>
+    <p>This admin area is temporarily disabled.</p>
+    <a class="back" href="/">← Back to site</a>
+  </main>
 </body>
 </html>

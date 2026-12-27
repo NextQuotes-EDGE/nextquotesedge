@@ -9,6 +9,7 @@ import AnimatedBackground from './components/AnimatedBackground.tsx';
 import ScrollProgress from './components/ScrollProgress.tsx';
 import ScrollToHash from './components/ScrollToHash.tsx';
 import ContactModal from './components/ContactModal.tsx';
+import CommandPalette from './components/CommandPalette.tsx';
 import { ContactModalProvider } from './lib/ContactModalContext.tsx';
 
 // Route-level code splitting: pages (and their heavy dependencies such as
@@ -47,6 +48,7 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
+        <CommandPalette />
         <ContactModal />
       </ContactModalProvider>
     </Router>

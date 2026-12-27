@@ -1,0 +1,56 @@
+---
+title: "NextQ Wine Application Manager"
+slug: "nextq-wine-application-manager"
+date: "2026-12-24"
+summary: "A rootless Podman + Wine runtime foundation for running 32-bit and 64-bit Windows applications on Parrot OS and Debian, built as the base for a planned Linux desktop manager."
+featured: false
+status: "Ongoing"
+categories: ["Systems"]
+techStack: ["Shell", "Podman", "Wine", "Debian", "Linux"]
+githubUrl: "https://github.com/NextQuotes-EDGE/NextQ-Wine-Application-Manager"
+highlights:
+  - "Runs 32-bit and 64-bit Windows apps in a rootless Podman container"
+  - "Pinned Debian base digest, signed package snapshot, and Wine 10.0 for reproducible builds"
+  - "Transient, network-disabled containers with no-new-privileges and dropped capabilities"
+  - "Wayland-first GUI support with local X11 fallback"
+---
+
+## Introduction
+
+Running Windows applications on Linux is often a trade-off: install Wine on the host and accept system-wide changes, or wrestle with fragile setups that drift over time. NextQ Wine Application Manager takes a different path — a controlled, rootless runtime that keeps Wine inside a container and off the host, built as the foundation for a planned desktop manager for Windows apps on Parrot OS and Debian.
+
+## The Problem
+
+- **Host pollution.** Traditional Wine installs add packages and repositories to the host system, making environments harder to reproduce and easier to break.
+- **Reproducibility is weak.** Unpinned packages mean two installs on two days can behave differently.
+- **Security boundaries are loose.** Running Windows binaries without isolation exposes more of the host than necessary.
+- **Mixed GUI stacks.** Linux desktops vary (Wayland/X11), and GUI forwarding is often brittle.
+
+## The Solution
+
+The project ships a CLI runtime (`parrot-wine32`) that runs Windows applications inside a **rootless Podman** container based on **Debian 13 (Trixie)**:
+
+- **Isolated by default** — each run is transient, uses `--network=none`, drops all capabilities, and enables `no-new-privileges`. Only the selected Wine prefix is writable; the apps directory is mounted read-only.
+- **Reproducible builds** — the image pins the Debian amd64 base digest, Debian's signed package snapshot, and Wine `10.0~repack-6` (including 32-bit and 64-bit support).
+- **Desktop-friendly** — Wayland is preferred when available (only the selected socket is mounted, read-only), with a local X11 fallback.
+- **Separate prefixes** — dedicated `win32` and `win64` prefixes so applications run in the environment they expect.
+
+## Architecture
+
+- **Runtime** — Bash launcher orchestrating rootless Podman runs with strict mount and privilege controls.
+- **Image** — Debian 13 container with Wine installed inside the image only (no host APT repos, no host Wine packages).
+- **GUI** — Wayland-first socket pass-through, X11 fallback with scoped socket/authority mounts; GUI smoke tests use Wine's built-in Notepad.
+- **Roadmap** — designed as the runtime foundation for a planned Tauri/React desktop interface with application catalog and per-application prefix management.
+
+## Impact
+
+- Windows applications run on Parrot/Debian **without modifying the host** system.
+- Pinned, signed inputs make the runtime **reproducible and auditable**.
+- Strict container defaults **reduce exposure** when running untrusted Windows binaries.
+- Provides a solid base for the upcoming NextQ Wine desktop manager.
+
+## Lessons
+
+- **Isolation is a feature.** Treating "no host changes" as a hard requirement simplified trust and support.
+- **Pin everything.** Reproducible builds depend on pinning the base image, package snapshots, and runtime versions.
+- **Build the foundation first.** A reliable CLI/runtime layer makes the future desktop UX possible without reworking the core.

@@ -25,7 +25,7 @@ export default function About() {
             />
           </div>
           <div className="absolute -bottom-6 -right-6 glass p-8 rounded-2xl hidden md:block">
-            <p className="text-brand font-bold text-lg tracking-tighter">{config.brandName}</p>
+            <p className="text-brand font-bold text-lg tracking-tighter">Roland Akusi</p>
             <p className="text-white/60 text-xs font-mono uppercase tracking-widest">{config.role}</p>
           </div>
         </motion.div>

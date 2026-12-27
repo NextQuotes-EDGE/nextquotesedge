@@ -1,9 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, Code2, Cpu, Zap, Database } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import WhatsAppButton from './WhatsAppButton.tsx';
 import { useSiteConfig } from '../lib/config.ts';
+
+type HeroPhrase = {
+  prefix: string;
+  highlight: string;
+  suffix: string;
+};
+
+const HERO_PHRASES: HeroPhrase[] = [
+  { prefix: 'We Build', highlight: 'Reliable Systems', suffix: 'for High-Stake Environments' },
+  { prefix: 'We Engineer', highlight: 'Resilient Platforms', suffix: 'for Mission-Critical Work' },
+  { prefix: 'We Design', highlight: 'Scalable Architecture', suffix: 'for Fast-Growing Products' },
+  { prefix: 'We Build', highlight: 'Secure Systems', suffix: 'That Perform Under Pressure' },
+  { prefix: 'We Craft', highlight: 'High-Performance Software', suffix: 'for Real-World Demands' },
+  { prefix: 'We Deliver', highlight: 'Dependable Infrastructure', suffix: 'Built to Scale with Confidence' },
+];
 
 export default function Hero() {
   const { config } = useSiteConfig();
@@ -16,6 +31,42 @@ export default function Hero() {
 
   const rotateX = useTransform(dy, [-300, 300], [10, -10]);
   const rotateY = useTransform(dx, [-300, 300], [-10, 10]);
+
+  const [phraseIndex, setPhraseIndex] = useState(0);
+
+  const phrases: HeroPhrase[] = [
+    {
+      prefix: config.hero.titlePrefix,
+      highlight: config.hero.titleHighlight,
+      suffix: config.hero.titleSuffix,
+    },
+    ...HERO_PHRASES.filter(
+      (p) =>
+        !(
+          p.prefix === config.hero.titlePrefix &&
+          p.highlight === config.hero.titleHighlight &&
+          p.suffix === config.hero.titleSuffix
+        ),
+    ),
+  ];
+
+  useEffect(() => {
+    setPhraseIndex(0);
+    if (phrases.length < 2) return;
+    const id = window.setInterval(() => {
+      setPhraseIndex((current) => {
+        let next = current;
+        // Pick a random phrase, but never the same one twice in a row.
+        while (next === current) {
+          next = Math.floor(Math.random() * phrases.length);
+        }
+        return next;
+      });
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, [config.hero.titlePrefix, config.hero.titleHighlight, config.hero.titleSuffix, phrases.length]);
+
+  const activePhrase = phrases[phraseIndex % phrases.length];
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -56,9 +107,21 @@ export default function Hero() {
               <Zap className="w-3 h-3" /> {config.role}
             </motion.div>
             
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.15] lg:leading-[1.1] mb-6 tracking-tight" id="hero-title">
-              {config.hero.titlePrefix} <span className="text-brand">{config.hero.titleHighlight}</span>{' '}
-              <span className="block lg:inline text-white/40">{config.hero.titleSuffix}</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.15] lg:leading-[1.1] mb-6 tracking-tight min-h-[3.6em] sm:min-h-[3.2em] lg:min-h-[2.6em]" id="hero-title">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={`${activePhrase.prefix}-${activePhrase.highlight}-${activePhrase.suffix}-${phraseIndex}`}
+                  initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -20, filter: 'blur(8px)' }}
+                  transition={{ duration: 0.55, ease: 'easeOut' }}
+                  className="block"
+                >
+                  {activePhrase.prefix}{' '}
+                  <span className="text-brand">{activePhrase.highlight}</span>{' '}
+                  <span className="block lg:inline text-white/40">{activePhrase.suffix}</span>
+                </motion.span>
+              </AnimatePresence>
             </h1>
             
             <p className="text-lg sm:text-xl text-gray-400 mb-10 leading-relaxed max-w-xl" id="hero-subtext">

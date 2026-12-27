@@ -207,7 +207,7 @@ export default function CommandPalette() {
             </div>
 
             {/* Footer Quick Actions */}
-            <div className="p-4 border-t border-white/10 bg-white/[0.02] grid grid-cols-3 gap-2">
+            <div className="p-4 border-t border-white/10 bg-white/[0.02] grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => go('/projects')}
@@ -224,13 +224,6 @@ export default function CommandPalette() {
                 className="flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl bg-brand/15 hover:bg-brand text-xs font-mono text-brand-light hover:text-white transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5" /> Contact
-              </button>
-              <button
-                type="button"
-                onClick={() => go('/admin')}
-                className="flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-mono text-gray-300 hover:text-white transition-colors"
-              >
-                <Settings className="w-3.5 h-3.5 text-brand-light" /> Studio
               </button>
             </div>
           </motion.aside>
