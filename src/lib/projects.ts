@@ -54,10 +54,15 @@ export function useProjects() {
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
+    let active = true;
     fetch('/api/projects')
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data)) {
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) return null;
+        return res.json();
+      })
+      .then((data) => {
+        if (active && Array.isArray(data)) {
           setProjects(data.sort((a, b) => {
             if (a.featured && !b.featured) return -1;
             if (!a.featured && b.featured) return 1;
@@ -65,8 +70,13 @@ export function useProjects() {
           }));
         }
       })
-      .catch(err => console.error("Failed to fetch projects from CMS:", err))
-      .finally(() => setLoading(false));
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return { projects, loading };

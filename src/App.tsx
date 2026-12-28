@@ -19,11 +19,6 @@ const ProjectsPage = lazy(() => import('./pages/ProjectsPage.tsx'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage.tsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.tsx'));
 
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 function PageFallback() {
   return (
     <main className="min-h-screen bg-bg-dark flex items-center justify-center">

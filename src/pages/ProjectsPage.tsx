@@ -99,7 +99,7 @@ export default function ProjectsPage() {
               type="search"
               value={query}
               onChange={(e) => updateParam('q', e.target.value)}
-              placeholder="Search by system name, stack, or domain…"
+              placeholder="Search by system name, stack, or domainâ€¦"
               autoComplete="off"
               spellCheck={false}
               className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand transition-colors"
@@ -143,7 +143,7 @@ export default function ProjectsPage() {
             >
               <option value="featured" className="bg-bg-dark">Sort: Featured</option>
               <option value="newest" className="bg-bg-dark">Sort: Newest</option>
-              <option value="title" className="bg-bg-dark">Sort: A–Z</option>
+              <option value="title" className="bg-bg-dark">Sort: Aâ€“Z</option>
             </select>
           </div>
         </div>

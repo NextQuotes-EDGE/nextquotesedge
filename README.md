@@ -4,13 +4,14 @@ Engineering portfolio and case-study site for NextQuotes Edge.
 
 Built with React 19, Vite 6, and Tailwind CSS 4.
 
-## What''s in this project
+## What's in this project
 
 - Portfolio homepage with featured case studies and service sections
 - Case studies index with search, status/category filters, and sorting
 - Project detail pages rendered from local Markdown/MDX content
 - Contact modal with API-backed form submission
-- `/admin` CMS Studio route (plus static admin assets under `public/admin/`)
+- Command palette (`Ctrl+K`) for quick case-study search
+- Locked static `/admin` page under `public/admin/`
 
 ## Tech Stack
 
@@ -54,10 +55,9 @@ public/
   admin/              Decap/Netlify CMS admin assets (config + preview)
 src/
   components/         UI components (Navbar, Hero, Contact modal, etc.)
-  components/cms/     CMS editor UI components
   content/            Site content (projects + site-config.json)
   lib/                Content/config helpers and utilities
-  pages/              Route-level pages (Home, Projects, Detail, Admin)
+  pages/              Route-level pages (Home, Projects, Detail, NotFound)
 shared/               Shared helpers used by frontend/API
 tests/                Vitest tests
 ```
@@ -66,7 +66,7 @@ tests/                Vitest tests
 
 - Project case studies live in `src/content/projects/` (`.mdx` files).
 - Global site content/settings live in `src/content/site-config.json`.
-- The app includes an in-app admin route at `/admin` and static CMS assets in `public/admin/`.
+- `/admin` currently serves a locked static page (`public/admin/index.html`).
 - GitHub OAuth login has been removed from the project; `public/admin/config.yml` has no configured backend.
 
 ## Deployment

@@ -44,15 +44,25 @@ export function useSiteConfig() {
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
+    let active = true;
     fetch('/api/config')
-      .then(res => res.json())
-      .then(data => {
-        if (data && !data.error) {
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) return null;
+        return res.json();
+      })
+      .then((data) => {
+        if (active && data && !data.error) {
           setConfig(data);
         }
       })
-      .catch(err => console.error("CMS Config Error:", err))
-      .finally(() => setLoading(false));
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return { config, loading };

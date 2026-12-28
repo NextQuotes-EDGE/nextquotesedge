@@ -19,8 +19,10 @@ export default function About() {
           <div className="aspect-[4/5] rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 border border-white/10">
             <img 
               src={config.about.portraitUrl} 
-              alt="Professional Portrait" 
+              alt="Roland Akusi portrait" 
               className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
             />
           </div>
@@ -57,7 +59,7 @@ export default function About() {
 
           <div className="flex flex-wrap items-center gap-8">
             <a
-              href="https://www.linkedin.com/in/roland-akusi-29a034bb/"
+              href={config.socialLinks?.linkedin || 'https://www.linkedin.com/in/roland-akusi-29a034bb/'}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-3 bg-brand text-white rounded-md font-bold hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(108,92,231,0.2)]"

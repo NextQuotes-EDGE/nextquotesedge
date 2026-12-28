@@ -5,7 +5,7 @@
     "titlePrefix": "We Build",
     "titleHighlight": "Reliable Systems",
     "titleSuffix": "for High-Stake Environments",
-    "subtext": "Engineering depth meets market precision. From high-frequency trading bots to robust enterprise infrastructure, We design systems that don't just work—they scale under pressure.",
+    "subtext": "Engineering depth meets market precision. From high-frequency trading bots to robust enterprise infrastructure, we design systems that don't just work—they scale under pressure.",
     "ctaText": "Explore Projects"
   },
   "about": {
@@ -44,5 +44,16 @@
       "iconType": "Cpu"
     }
   ],
-  "whatsappNumber": "+2348140523747"
+  "whatsappNumber": "+2348140523747",
+  "footer": {
+    "tagline": "Engineered for high-stakes reliability, low-latency throughput, and long-term maintainability."
+  },
+  "availability": {
+    "enabled": true,
+    "label": "Available for select projects"
+  },
+  "socialLinks": {
+    "linkedin": "https://www.linkedin.com/in/roland-akusi-29a034bb/",
+    "github": "https://github.com/NextQuotes-EDGE"
+  }
 }

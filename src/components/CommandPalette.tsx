@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { Search, ArrowRight, FileCode2, Compass, MessageSquare, Settings, X } from 'lucide-react';
+import { Search, ArrowRight, FileCode2, Compass, MessageSquare, X } from 'lucide-react';
 import { useProjects } from '../lib/projects.ts';
 import { useContactModal } from '../lib/ContactModalContext.tsx';
 

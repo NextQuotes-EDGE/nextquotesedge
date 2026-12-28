@@ -36,7 +36,7 @@ export default function HomePage() {
   }));
 
   return (
-    <main className="min-h-screen bg-bg-dark pt-16">
+    <main className="min-h-screen bg-bg-dark">
       <Navbar />
       <Hero />
 

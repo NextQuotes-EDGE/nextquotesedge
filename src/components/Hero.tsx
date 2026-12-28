@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { ArrowRight, Code2, Cpu, Zap, Database } from 'lucide-react';
+import { ArrowRight, Code2, Cpu, Zap, Database, ShieldCheck, Server } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import WhatsAppButton from './WhatsAppButton.tsx';
 import { useSiteConfig } from '../lib/config.ts';
@@ -28,6 +28,8 @@ export default function Hero() {
   const springConfig = { damping: 25, stiffness: 150 };
   const dx = useSpring(mouseX, springConfig);
   const dy = useSpring(mouseY, springConfig);
+  const secondaryDx = useSpring(useTransform(dx, (d) => -d * 0.5));
+  const secondaryDy = useSpring(useTransform(dy, (d) => -d * 0.5));
 
   const rotateX = useTransform(dy, [-300, 300], [10, -10]);
   const rotateY = useTransform(dx, [-300, 300], [-10, 10]);
@@ -78,7 +80,7 @@ export default function Hero() {
   }, [mouseX, mouseY]);
 
   return (
-    <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-bg-dark" id="hero">
+    <section className="relative pt-28 pb-20 sm:pt-32 lg:pt-36 lg:pb-32 overflow-hidden bg-bg-dark" id="hero">
       {/* Dynamic Glows */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <motion.div 
@@ -86,7 +88,7 @@ export default function Hero() {
           className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand/10 rounded-full blur-[100px]" 
         />
         <motion.div 
-          style={{ x: useSpring(useTransform(dx, d => -d * 0.5)), y: useSpring(useTransform(dy, d => -d * 0.5)) }}
+          style={{ x: secondaryDx, y: secondaryDy }}
           className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[120px]" 
         />
       </div>
@@ -162,8 +164,8 @@ export default function Hero() {
               {[
                 { Icon: Database, delay: 0, top: '10%', left: '20%' },
                 { Icon: Code2, delay: 1, top: '20%', left: '80%' },
-                { Icon: Zap, delay: 2, top: '70%', left: '15%' },
-                { Icon: Zap, delay: 3, top: '80%', left: '75%' },
+                { Icon: Server, delay: 2, top: '70%', left: '15%' },
+                { Icon: ShieldCheck, delay: 3, top: '80%', left: '75%' },
               ].map((node, i) => (
                 <motion.div
                   key={i}

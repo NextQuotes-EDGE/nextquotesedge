@@ -76,12 +76,17 @@ export default function ProjectPreview({ project, featured = false }: ProjectPre
                 {category}
               </span>
             ))}
-            {project.techStack.map((tech) => (
+            {project.techStack.slice(0, 5).map((tech) => (
               <span key={tech} className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-mono text-brand border border-brand/20 px-2 py-0.5 rounded bg-brand/5">
                 {getTechIcon(tech)}
                 {tech}
               </span>
             ))}
+            {project.techStack.length > 5 && (
+              <span className="text-[10px] font-mono text-gray-400 border border-white/10 px-2 py-0.5 rounded bg-white/5">
+                +{project.techStack.length - 5}
+              </span>
+            )}
           </div>
           <h3 className="text-2xl font-bold mb-4 group-hover:text-brand transition-colors">{project.title}</h3>
           <p className="text-gray-400 mb-6 line-clamp-3">{project.summary}</p>
@@ -119,16 +124,29 @@ export default function ProjectPreview({ project, featured = false }: ProjectPre
       </div>
 
       {featured && (
-        <div className="hidden md:flex items-center justify-center bg-brand/5 p-12 overflow-hidden">
+        <div className="hidden md:flex items-center justify-center bg-brand/5 bg-grid p-12 overflow-hidden relative">
           {project.featuredImage ? (
             <img
               src={project.featuredImage}
               alt={project.title}
               className="w-full h-full object-cover rounded-lg"
               loading="lazy"
+              decoding="async"
             />
           ) : (
-            <Code2 className="w-32 h-32 text-brand/20" />
+            <div className="flex flex-col items-center justify-center gap-4 text-center">
+              <div className="w-20 h-20 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center shadow-[0_0_40px_rgba(108,92,231,0.18)]">
+                <Code2 className="w-9 h-9 text-brand-light" aria-hidden="true" />
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs font-mono uppercase tracking-[0.2em] text-brand-light/80">
+                  {project.categories?.[0] || 'Case Study'}
+                </div>
+                <div className="text-[11px] font-mono text-gray-500">
+                  {project.techStack.slice(0, 3).join(' · ')}
+                </div>
+              </div>
+            </div>
           )}
         </div>
       )}

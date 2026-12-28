@@ -1,10 +1,8 @@
 import React from 'react';
 import { MessageSquare } from 'lucide-react';
-import { useSiteConfig } from '../lib/config.ts';
 import { useContactModal } from '../lib/ContactModalContext.tsx';
 
 export default function CTA() {
-  const { config } = useSiteConfig();
   const { open } = useContactModal();
 
   return (
@@ -12,7 +10,7 @@ export default function CTA() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-3xl sm:text-4xl font-bold mb-6">Ready to Scale Your Infrastructure?</h2>
         <p className="text-lg sm:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
-          {config.hero.subtext}
+          Tell us what you are building, where performance matters most, and we will map out an architecture built to last.
         </p>
         <button
           type="button"
