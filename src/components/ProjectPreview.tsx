@@ -98,7 +98,7 @@ export default function ProjectPreview({ project, featured = false }: ProjectPre
           >
             Case Study <ArrowRight className="w-4 h-4" />
           </Link>
-          {project.status === 'Finished' && project.projectLink && (
+          {project.projectLink && (
             <a 
               href={project.projectLink}
               target="_blank"

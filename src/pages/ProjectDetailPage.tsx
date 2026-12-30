@@ -153,7 +153,7 @@ export default function ProjectDetailPage() {
               </p>
 
               <div className="flex flex-wrap gap-3 mb-8">
-                {project.status === 'Finished' && project.projectLink && (
+                {project.projectLink && (
                   <a
                     href={project.projectLink}
                     target="_blank"
