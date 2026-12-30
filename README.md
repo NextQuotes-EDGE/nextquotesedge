@@ -7,6 +7,7 @@ Built with React 19, Vite 6, and Tailwind CSS 4.
 ## What's in this project
 
 - Portfolio homepage with featured case studies and service sections
+- AI-powered product case studies, including AI Front Desk
 - Case studies index with search, status/category filters, and sorting
 - Project detail pages rendered from local Markdown/MDX content
 - Contact modal with API-backed form submission
@@ -21,6 +22,8 @@ Built with React 19, Vite 6, and Tailwind CSS 4.
 - Tailwind CSS 4
 - Motion (animations)
 - Vitest (tests)
+- Decap CMS (case-study content)
+- Vercel Serverless Functions
 
 ## Local Development
 
@@ -68,6 +71,7 @@ tests/                Vitest tests
 - Global site content/settings live in `src/content/site-config.json`.
 - `/admin` currently serves a locked static page (`public/admin/index.html`).
 - GitHub OAuth login has been removed from the project; `public/admin/config.yml` has no configured backend.
+- Featured case studies include [AI Front Desk](https://ai-front-desk-ochre-kappa.vercel.app/) with repository and live-link metadata maintained in `src/content/projects/ai-front-desk.mdx`.
 
 ## Deployment
 

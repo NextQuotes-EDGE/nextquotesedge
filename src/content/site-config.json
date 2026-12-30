@@ -1,15 +1,15 @@
 {
   "brandName": "NextQuotesEdge",
-  "role": "Full Stack Engineer & System Architect",
+  "role": "Full Stack Engineer & AI Systems Architect",
   "hero": {
     "titlePrefix": "We Build",
     "titleHighlight": "Reliable Systems",
     "titleSuffix": "for High-Stake Environments",
-    "subtext": "Engineering depth meets market precision. From high-frequency trading bots to robust enterprise infrastructure, we design systems that don't just work—they scale under pressure.",
+    "subtext": "Engineering depth meets market precision. From AI-powered hospitality and voice automation to enterprise infrastructure, we design systems that don't just work—they scale, recover, and create measurable value.",
     "ctaText": "Explore Projects"
   },
   "about": {
-    "title": "Philosophy & Approach",
+    "title": "AI Systems & Engineering Approach",
     "philosophy": [
       {
         "title": "Reliability First",
@@ -22,6 +22,10 @@
       {
         "title": "Pragmatic Depth",
         "text": "We believe in deep system thinking. Every feature is evaluated against its impact on performance, security, and long-term maintainability."
+      },
+      {
+        "title": "AI with Human Control",
+        "text": "We build AI systems around real operational workflows, with clear escalation paths, observable outcomes, and human control over consequential decisions."
       }
     ],
     "portraitUrl": "/images/portrait.jpg",
