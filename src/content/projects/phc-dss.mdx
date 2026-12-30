@@ -1,0 +1,58 @@
+﻿---
+title: "PHC DSS"
+slug: "phc-dss"
+date: "2026-06-01"
+summary: "An offline-first Primary Healthcare Decision Support System that suggests ranked differential diagnoses from a clinician-authored knowledge base using a deterministic weighted rule engine."
+featured: false
+status: "Finished"
+categories: ["Health"]
+techStack: ["Next.js", "TypeScript", "SQLite", "Tailwind CSS", "Zod"]
+projectLink: "https://phc-dss.vercel.app/"
+githubUrl: "https://github.com/NextQuotes-EDGE/phc-dss"
+highlights:
+  - "Deterministic, explainable rule-engine scoring - no LLM, no external services"
+  - "Six-step consultation wizard with live red-flag detection and management guidance"
+  - "Runs fully offline against a local SQLite database with a portable Windows bundle"
+  - "Built-in demo evaluation, usability survey, and PDF/CSV reporting"
+---
+
+## Introduction
+
+Primary healthcare workers often have to make fast diagnostic decisions with limited specialist support. PHC DSS (Primary Healthcare Decision Support System) is a self-contained demo web application that helps a clinician work up a patient's symptoms and receive ranked differential diagnosis suggestions, red-flag warnings, and management guidance. It is a demo side project by NextQuotesEdge, built to explore explainable decision support for primary care - not a certified medical device and not for clinical use.
+
+## The Problem
+
+- **Diagnostic support is hard to access.** In busy primary care settings, clinicians need quick, structured guidance without depending on specialist availability or an internet connection.
+- **Black-box advice is hard to trust.** Suggestions that cannot be explained are difficult to defend in a clinical workflow where the provider remains accountable.
+- **Connectivity and setup are barriers.** Many tools assume always-on internet, external services, or complex infrastructure that a small clinic cannot maintain.
+
+## The Solution
+
+PHC DSS delivers a **deterministic, offline-first decision support workflow**. A six-step consultation wizard captures patient details, vitals, symptoms, and medical history, then runs a weighted rule engine over a clinician-authored knowledge base to produce:
+
+- **Ranked differential diagnoses** (top 3) with a transparent match score, plus the supporting and missing signs behind each result.
+- **Red-flag warnings** triggered by symptom patterns and vitals thresholds, surfaced alongside the analysis.
+- **Management guidance** and a provider's final assessment, where the clinician confirms or overrides the suggestion and records clinical notes.
+
+All scoring is explainable arithmetic over local rules - identical input and rules produce identical output. The system suggests; the provider decides.
+
+## Architecture
+
+- **Frontend** - Next.js 16 (App Router) + React 19 + TypeScript, styled with Tailwind CSS v4, with charts and motion for the dashboard and reports.
+- **Data** - Node's built-in `node:sqlite` (WAL mode, foreign keys) storing the knowledge base and demo dataset in a single local file; no database server or credentials.
+- **Diagnosis engine** - A deterministic weighted rule engine (`matchScore` from matched rule weights vs. total rule weights), with parallel red-flag detection and an optional offline TF-IDF cosine rerank over the same rule set (advisory text similarity, not a trained model).
+- **Delivery** - Runs as a standalone Next.js app and can be packaged as a self-contained portable Windows x64 bundle (bundled Node runtime, no install, no internet required).
+- **Reporting** - Dependency-free PDF generation for diagnosis, evaluation, and survey reports, plus CSV/BIB exports for the demo evaluation.
+
+## Impact
+
+- **Explainable suggestions** - every score shows the matched and missing signs, making the reasoning auditable.
+- **Works where connectivity doesn't** - the full workflow, database, and reports run locally with no external services.
+- **End-to-end demo workflow** - from patient intake to diagnosis, final assessment, analytics, and exported reports in one system.
+- **Portable distribution** - a single-folder Windows bundle runs the demo on another machine with no setup.
+
+## Lessons
+
+- **Explainability beats cleverness in clinical tooling.** A transparent rule-based score a clinician can inspect is more defensible than an opaque prediction.
+- **Offline-first is an architecture, not a toggle.** Keeping data, scoring, and reporting fully local simplified deployment and removed an entire class of failure modes.
+- **The human stays in the loop.** Designing the system to suggest - and requiring a provider's final assessment - keeps responsibility where it belongs.
