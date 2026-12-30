@@ -71,7 +71,7 @@ tests/                Vitest tests
 - Global site content/settings live in `src/content/site-config.json`.
 - `/admin` currently serves a locked static page (`public/admin/index.html`).
 - GitHub OAuth login has been removed from the project; `public/admin/config.yml` has no configured backend.
-- Featured case studies include [AI Front Desk](https://ai-front-desk-ochre-kappa.vercel.app/) with repository and live-link metadata maintained in `src/content/projects/ai-front-desk.mdx`.
+- Featured project live demo: [AI Front Desk](https://ai-front-desk-ochre-kappa.vercel.app/). Its deployment URL, repository link, stack, and case study are maintained in `src/content/projects/ai-front-desk.mdx`.
 
 ## Deployment
 

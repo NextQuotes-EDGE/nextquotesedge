@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Linkedin } from 'lucide-react';
+import { ExternalLink, Linkedin } from 'lucide-react';
 import { useSiteConfig } from '../lib/config.ts';
 
 export default function About() {
@@ -66,6 +66,15 @@ export default function About() {
               id="linkedin-link"
             >
               <Linkedin className="w-5 h-5" /> Connect on LinkedIn
+            </a>
+            <a
+              href="https://ai-front-desk-ochre-kappa.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-3 border border-brand/40 text-white rounded-md font-bold hover:bg-brand/10 transition-colors"
+              id="ai-front-desk-link"
+            >
+              Visit AI Front Desk <ExternalLink className="w-4 h-4" />
             </a>
             <div className="flex gap-6 items-center">
               <div className="flex flex-col">
