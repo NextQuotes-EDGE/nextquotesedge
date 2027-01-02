@@ -87,3 +87,12 @@ Typical setup:
 
 - If `vite` is not recognized, install dependencies first (`npm ci`).
 - If a fresh install looks corrupted (missing module files), remove `node_modules/` and run `npm ci` again.
+
+
+## Security
+
+Please report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+Copyright (c) 2026 NEXTQUOTES EDGE LTD. All rights reserved. See [LICENSE](LICENSE).
